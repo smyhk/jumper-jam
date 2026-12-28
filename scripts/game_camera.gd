@@ -16,14 +16,14 @@ func _ready() -> void:
 	limit_right = viewport_size.x
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if player:
 		var limit_distance: float = 420.0
 		if limit_bottom > player.global_position.y + limit_distance:
-			limit_bottom = player.global_position.y + limit_distance
+			limit_bottom = int(player.global_position.y + limit_distance)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if player:
 		global_position.y = player.global_position.y
 

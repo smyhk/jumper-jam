@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if velocity.y > 0:
 		if animation_player.current_animation != "fall":
 			animation_player.play("fall")
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 			animation_player.play("jump")
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	# Apply gravity to player object
 	velocity.y += gravity
 	if velocity.y >= max_fall_velocity:
