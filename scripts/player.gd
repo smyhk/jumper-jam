@@ -1,10 +1,11 @@
 extends CharacterBody2D
 
+var viewport_size 
 var speed: float = 300.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	viewport_size = get_viewport_rect().size
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,3 +21,12 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, speed)
 	
 	move_and_slide()
+	
+	# Player has reached the right side of the screen
+	var margin = 20
+	if global_position.x > (viewport_size.x + margin):
+		global_position.x = -margin
+	
+	# Player has reached the left side of the screen
+	if global_position.x < (0 - margin):
+		global_position.x = viewport_size.x + margin
