@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://duggu7wcn1nlg"]
+
+[ext_resource type="Script" uid="uid://dttxf2jog0wey" path="res://scripts/screens.gd" id="1_lewgl"]
+
+[node name="Screens" type="CanvasLayer" unique_id=1680310195]
+script = ExtResource("1_lewgl")
