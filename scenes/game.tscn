@@ -13,6 +13,15 @@ position = Vector2(282, 527)
 [node name="Platform" parent="." unique_id=434938197 instance=ExtResource("3_lnu2h")]
 position = Vector2(1, 897)
 
+[node name="Platform5" parent="." unique_id=1375119600 instance=ExtResource("3_lnu2h")]
+position = Vector2(367, 678)
+
+[node name="Platform6" parent="." unique_id=1277939373 instance=ExtResource("3_lnu2h")]
+position = Vector2(90, 454)
+
+[node name="Platform7" parent="." unique_id=927137862 instance=ExtResource("3_lnu2h")]
+position = Vector2(373, 189)
+
 [node name="Platform2" parent="." unique_id=510724291 instance=ExtResource("3_lnu2h")]
 position = Vector2(136, 897)
 
