@@ -132,9 +132,11 @@ _data = {
 }
 
 [node name="Player" type="CharacterBody2D" unique_id=1293579197]
+collision_mask = 2
 script = ExtResource("1_qhqgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1485100781]
+z_index = 100
 position = Vector2(0, -46.00001)
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("1_3vyb7")
