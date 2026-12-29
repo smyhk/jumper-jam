@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c87xc6l17tdn8"]
+
+[ext_resource type="Script" uid="uid://ba16bqqfah0p6" path="res://scripts/level_generator.gd" id="1_uy3se"]
+
+[node name="LevelGenerator" type="Node2D" unique_id=1087759928]
+script = ExtResource("1_uy3se")
+
+[node name="PlatformParent" type="Node2D" parent="." unique_id=1064290561]
