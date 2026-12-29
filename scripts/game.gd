@@ -6,6 +6,12 @@ var camera = null
 var platform_scene = preload("res://scenes/platform.tscn")
 var camera_scene = preload("res://scenes/game_camera.tscn")
 
+#region /// Level generation variables
+var start_platform_y
+var level_size: int = 50
+var y_distane_between_platforms: float = 100.0
+#endregion
+
 
 func _ready() -> void:
 	camera = camera_scene.instantiate()
@@ -21,6 +27,19 @@ func _ready() -> void:
 	for i in range(ground_platform_count):
 		var ground_location = Vector2(i * platform_width, viewport_size.y - ground_layer_y_offset)
 		create_platform(ground_location)
+	
+	# Generate the rest of the level platforms
+	start_platform_y = viewport_size.y - (y_distane_between_platforms * 2)
+	for i in range(level_size):
+		var max_x_position: float = viewport_size.x - platform_width
+		var random_x: float = randf_range(0.0, max_x_position)
+		
+		var location: Vector2
+		location.x = random_x
+		location.y = start_platform_y - (y_distane_between_platforms * i)
+		
+		print(location)
+		create_platform(location)
 
 
 func _process(_delta: float) -> void:
