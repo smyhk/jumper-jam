@@ -7,9 +7,11 @@ var platform_scene = preload("res://scenes/platform.tscn")
 var camera_scene = preload("res://scenes/game_camera.tscn")
 
 #region /// Level generation variables
+var viewport_size
 var start_platform_y
 var level_size: int = 50
 var y_distane_between_platforms: float = 100.0
+var generated_platform_count: int = 0
 #endregion
 
 
@@ -18,28 +20,9 @@ func _ready() -> void:
 	camera.setup_camera($Player)
 	add_child(camera)
 	
-	# Generate ground layer platforms
-	var ground_layer_y_offset = 62
-	var platform_width: float = 136
-	var viewport_size = get_viewport_rect().size
-	var ground_platform_count = (viewport_size.x / platform_width) + 1
-	
-	for i in range(ground_platform_count):
-		var ground_location = Vector2(i * platform_width, viewport_size.y - ground_layer_y_offset)
-		create_platform(ground_location)
-	
-	# Generate the rest of the level platforms
+	viewport_size = get_viewport_rect().size
 	start_platform_y = viewport_size.y - (y_distane_between_platforms * 2)
-	for i in range(level_size):
-		var max_x_position: float = viewport_size.x - platform_width
-		var random_x: float = randf_range(0.0, max_x_position)
-		
-		var location: Vector2
-		location.x = random_x
-		location.y = start_platform_y - (y_distane_between_platforms * i)
-		
-		print(location)
-		create_platform(location)
+	generate_level(start_platform_y, true)
 
 
 func _process(_delta: float) -> void:
@@ -56,3 +39,29 @@ func create_platform(location: Vector2) -> Platform:
 	platform_parent.add_child(platform)
 	
 	return platform
+
+
+func generate_level(start_y: float, generate_ground: bool) -> void:
+	var platform_width: float = 136
+	
+	# Generate ground layer platforms
+	if generate_ground:
+		var ground_layer_y_offset = 62
+		var ground_platform_count = (viewport_size.x / platform_width) + 1
+		
+		for i in range(ground_platform_count):
+			var ground_location = Vector2(i * platform_width, viewport_size.y - ground_layer_y_offset)
+			create_platform(ground_location)
+	
+	# Generate the rest of the level platforms
+	for i in range(level_size):
+		var max_x_position: float = viewport_size.x - platform_width
+		var random_x: float = randf_range(0.0, max_x_position)
+		
+		var location: Vector2
+		location.x = random_x
+		location.y = start_y - (y_distane_between_platforms * i)
+		
+		print(location)
+		create_platform(location)
+		generated_platform_count += 1
