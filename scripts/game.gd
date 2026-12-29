@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var player: Player = $Player
 @onready var platform_parent: Node2D = $PlatformParent
 
 var camera = null
@@ -31,6 +32,13 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
+	
+	if player:
+		var player_y = player.global_position.y
+		var end_of_level_pos = start_platform_y - (generated_platform_count * y_distane_between_platforms)
+		var threshold = end_of_level_pos + (y_distane_between_platforms * 6)
+		if player_y <= threshold:
+			generate_level(end_of_level_pos, false)
 
 
 func create_platform(location: Vector2) -> Platform:
