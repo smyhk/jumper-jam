@@ -12,29 +12,29 @@ script = ExtResource("1_uwrxv")
 
 [node name="ParallaxBackground" type="Node2D" parent="." unique_id=156687280]
 
-[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground" unique_id=1343919540]
+[node name="ParallaxBack" type="Parallax2D" parent="ParallaxBackground" unique_id=1343919540]
 scroll_scale = Vector2(0.1, 0.1)
 repeat_size = Vector2(0, 1935)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D" unique_id=709642440]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxBack" unique_id=709642440]
 scale = Vector2(0.675, 0.675)
 texture = ExtResource("4_p57ef")
 centered = false
 
-[node name="Parallax2D2" type="Parallax2D" parent="ParallaxBackground" unique_id=591392081]
+[node name="ParallaxMiddle" type="Parallax2D" parent="ParallaxBackground" unique_id=591392081]
 scroll_scale = Vector2(0.5, 0.5)
 repeat_size = Vector2(0, 1935)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D2" unique_id=160580063]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxMiddle" unique_id=160580063]
 scale = Vector2(0.675, 0.675)
 texture = ExtResource("5_u5sy4")
 centered = false
 
-[node name="Parallax2D3" type="Parallax2D" parent="ParallaxBackground" unique_id=1752235648]
+[node name="ParallaxFront" type="Parallax2D" parent="ParallaxBackground" unique_id=1752235648]
 scroll_scale = Vector2(0.85, 0.85)
 repeat_size = Vector2(0, 1935)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D3" unique_id=555499061]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxFront" unique_id=555499061]
 scale = Vector2(0.675, 0.675)
 texture = ExtResource("6_gee14")
 centered = false
