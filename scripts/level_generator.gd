@@ -5,6 +5,8 @@ class_name LevelGenerator extends Node2D
 
 var platform_scene = preload("res://scenes/platform.tscn")
 
+var player: Player = null
+
 #region /// Level generation variables
 var viewport_size
 var start_platform_y
@@ -14,14 +16,19 @@ var generated_platform_count: int = 0
 #endregion
 
 
-func init() -> void:
+func _ready() -> void:
 	# Generate ground and first level of platforms
 	viewport_size = get_viewport_rect().size
 	start_platform_y = viewport_size.y - (y_distane_between_platforms * 2)
 	generate_level(start_platform_y, true)
+	
 
+func init(_player: Player) -> void:
+	if _player:
+		player = _player
+	
 
-func execute(player: Player) -> void:
+func _process(_delta: float) -> void:
 	if player:
 		var player_y = player.global_position.y
 		var end_of_level_pos = start_platform_y - (generated_platform_count * y_distane_between_platforms)
@@ -59,6 +66,5 @@ func generate_level(start_y: float, generate_ground: bool) -> void:
 		location.x = random_x
 		location.y = start_y - (y_distane_between_platforms * i)
 		
-		print(location)
 		create_platform(location)
 		generated_platform_count += 1
