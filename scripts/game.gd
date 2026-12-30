@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var ground_sprite: Sprite2D = $GroundSprite
 @onready var level_generator: LevelGenerator = $LevelGenerator
 
 var player: Player = null
@@ -12,10 +13,15 @@ var camera_scene = preload("res://scenes/game_camera.tscn")
 
 func _ready() -> void:
 	var viewport_size = get_viewport_rect().size
-	var player_spawn_pos_y_offset = 135
 	
+	# Calculate player spawn position
+	var player_spawn_pos_y_offset = 135
 	player_spawn_pos.x = viewport_size.x / 2.0
 	player_spawn_pos.y = viewport_size.y - player_spawn_pos_y_offset
+	
+	# Set ground sprite
+	ground_sprite.global_position.x = viewport_size.x / 2
+	ground_sprite.global_position.y = viewport_size.y
 	
 	new_game()
 
