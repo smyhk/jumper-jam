@@ -3,15 +3,46 @@
 [ext_resource type="Script" uid="uid://blym1onjyox77" path="res://scripts/game.gd" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://5q8csfqoqs5a" path="res://assets/textures/bg/Ground.png" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://c87xc6l17tdn8" path="res://scenes/level_generator.tscn" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://crwqihulue44s" path="res://assets/textures/bg/Layer1.png" id="4_p57ef"]
+[ext_resource type="Texture2D" uid="uid://0n5kl3ehgh3s" path="res://assets/textures/bg/Layer2.png" id="5_u5sy4"]
+[ext_resource type="Texture2D" uid="uid://cnc4kqdqqko80" path="res://assets/textures/bg/Layer3.png" id="6_gee14"]
 
 [node name="Game" type="Node2D" unique_id=1957572216]
 script = ExtResource("1_uwrxv")
 
-[node name="LevelGenerator" parent="." unique_id=1087759928 instance=ExtResource("3_lnu2h")]
+[node name="ParallaxBackground" type="Node2D" parent="." unique_id=156687280]
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground" unique_id=1343919540]
+scroll_scale = Vector2(0.1, 0.1)
+repeat_size = Vector2(0, 1935)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D" unique_id=709642440]
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("4_p57ef")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="ParallaxBackground" unique_id=591392081]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(0, 1935)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D2" unique_id=160580063]
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("5_u5sy4")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="ParallaxBackground" unique_id=1752235648]
+scroll_scale = Vector2(0.85, 0.85)
+repeat_size = Vector2(0, 1935)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Parallax2D3" unique_id=555499061]
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("6_gee14")
+centered = false
 
 [node name="GroundSprite" type="Sprite2D" parent="." unique_id=418412879]
-z_index = -10
 position = Vector2(270, 960)
 scale = Vector2(1, 0.7)
 texture = ExtResource("3_lbhrr")
 offset = Vector2(0, -61)
+
+[node name="LevelGenerator" parent="." unique_id=1087759928 instance=ExtResource("3_lnu2h")]
