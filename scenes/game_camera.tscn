@@ -4,3 +4,9 @@
 
 [node name="GameCamera" type="Camera2D" unique_id=282834634]
 script = ExtResource("1_1qhs2")
+
+[node name="Destroyer" type="Area2D" parent="." unique_id=836206152]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Destroyer" unique_id=1665504948]
